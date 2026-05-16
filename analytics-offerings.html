@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCV Analytics Team — Country Engagement Cycle Offerings</title>
+<style>
+  :root {
+    --c1: #1565C0; --c1l: #E3F2FD; --c1m: #90CAF9;
+    --c2: #1B6E2E; --c2l: #E8F5E9; --c2m: #A5D6A7;
+    --c3: #6A1B9A; --c3l: #F3E5F5; --c3m: #CE93D8;
+    --c4: #BF360C; --c4l: #FBE9E7; --c4m: #FFAB91;
+    --c5: #006064; --c5l: #E0F2F1; --c5m: #80CBC4;
+    --c6: #37474F; --c6l: #ECEFF1; --c6m: #B0BEC5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #EEF1F7;
+    color: #1a2233;
+    line-height: 1.5;
+  }
+
+  /* PAGE HEADER */
+  .pg-header {
+    background: linear-gradient(135deg, #0B2447 0%, #1251A3 60%, #0C4A9A 100%);
+    color: #fff;
+    padding: 52px 64px 46px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pg-header::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .pg-header-eyebrow {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.16em; opacity: 0.65; margin-bottom: 14px;
+  }
+  .pg-header h1 {
+    font-size: 31px; font-weight: 800; letter-spacing: -0.4px;
+    line-height: 1.2; margin-bottom: 14px;
+  }
+  .pg-header p {
+    font-size: 15px; opacity: 0.78; max-width: 580px; line-height: 1.7;
+  }
+
+  /* PIPELINE OVERVIEW */
+  .pipeline-bar {
+    background: #fff;
+    border-bottom: 1px solid #dee4ef;
+    padding: 22px 64px;
+    overflow-x: auto;
+  }
+  .pipeline-bar-label {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #9ca3af; margin-bottom: 15px;
+  }
+  .pipeline {
+    display: flex; align-items: flex-start; gap: 0;
+    min-width: max-content;
+  }
+  .pipe-node {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .pipe-bubble {
+    padding: 8px 17px; border-radius: 8px;
+    color: #fff; font-size: 12.5px; font-weight: 700;
+    white-space: nowrap; line-height: 1.2; text-align: center;
+  }
+  .pipe-sub {
+    font-size: 10px; color: #9ca3af; font-weight: 500; white-space: nowrap;
+  }
+  .pipe-arrow {
+    display: flex; align-items: center;
+    padding: 0 6px; margin-top: 10px;
+    color: #b0bec5; font-size: 14px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .pipe-arrow-back {
+    font-size: 10.5px; color: #9ca3af; font-style: italic;
+    margin-top: 10px; padding-left: 10px; white-space: nowrap;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 1060px; margin: 0 auto;
+    padding: 40px 40px 56px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  /* STAGE CARD */
+  .stage-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+    display: grid; grid-template-columns: 268px 1fr;
+    overflow: hidden;
+  }
+  .stage-left {
+    padding: 28px 26px;
+    border-right: 1px solid #f0f4f9;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .stage-num-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .stage-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    color: #fff; font-size: 14px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .stage-step-lbl {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #9ca3af;
+  }
+  .stage-title {
+    font-size: 18px; font-weight: 800; color: #111827; line-height: 1.25;
+  }
+  .stage-ce-badge {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px;
+    width: fit-content;
+  }
+  .stage-cat-lbl {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .stage-desc {
+    font-size: 12px; color: #6b7280; line-height: 1.68;
+  }
+
+  /* OFFERINGS */
+  .stage-right {
+    padding: 28px 30px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .offerings-lbl {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #9ca3af; margin-bottom: 13px;
+  }
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 7px;
+  }
+  .chip {
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; border: 1.5px solid;
+    display: inline-block; line-height: 1.4;
+  }
+  .chip-note {
+    font-size: 11px; opacity: 0.65;
+    font-weight: 500; font-style: normal;
+    margin-left: 3px;
+  }
+  .no-offerings {
+    font-size: 13px; color: #9ca3af; font-style: italic; line-height: 1.6;
+  }
+
+  /* CONNECTORS */
+  .connector {
+    display: flex; justify-content: center; align-items: center;
+    height: 18px; color: #9ca3af; font-size: 20px; font-weight: 300;
+  }
+
+  /* FEEDBACK LOOP */
+  .feedback {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 0; color: #6b7280;
+    font-size: 12.5px; font-weight: 500;
+  }
+  .feedback-line { flex: 1; border-top: 2px dashed #cbd5e1; }
+
+  /* FOOTER */
+  .footer {
+    background: #fff; border-top: 1px solid #dee4ef;
+    padding: 26px 64px; display: flex; gap: 48px; flex-wrap: wrap;
+  }
+  .footer-note {
+    font-size: 12px; color: #6b7280; line-height: 1.75; max-width: 400px;
+  }
+  .footer-note strong { color: #374151; }
+
+  /* COLOR THEMES */
+  .t1 .stage-num                 { background: var(--c1); }
+  .t1 .stage-ce-badge            { background: var(--c1l); color: var(--c1); }
+  .t1 .stage-cat-lbl             { color: var(--c1); }
+  .t1 .chip                      { background: var(--c1l); color: #0D3A7A; border-color: var(--c1m); }
+
+  .t2 .stage-num                 { background: var(--c2); }
+  .t2 .stage-ce-badge            { background: var(--c2l); color: var(--c2); }
+  .t2 .stage-cat-lbl             { color: var(--c2); }
+  .t2 .chip                      { background: var(--c2l); color: #0A3D1A; border-color: var(--c2m); }
+
+  .t3 .stage-num                 { background: var(--c3); }
+  .t3 .stage-ce-badge            { background: var(--c3l); color: var(--c3); }
+  .t3 .stage-cat-lbl             { color: var(--c3); }
+  .t3 .chip                      { background: var(--c3l); color: #380D55; border-color: var(--c3m); }
+
+  .t4 .stage-num                 { background: var(--c4); }
+  .t4 .stage-ce-badge            { background: var(--c4l); color: var(--c4); }
+  .t4 .stage-cat-lbl             { color: var(--c4); }
+  .t4 .chip                      { background: var(--c4l); color: #7A1E00; border-color: var(--c4m); }
+
+  .t5 .stage-num                 { background: var(--c5); }
+  .t5 .stage-ce-badge            { background: var(--c5l); color: var(--c5); }
+  .t5 .stage-cat-lbl             { color: var(--c5); }
+  .t5 .chip                      { background: var(--c5l); color: #003034; border-color: var(--c5m); }
+
+  .t6 .stage-num                 { background: var(--c6); }
+  .t6 .stage-ce-badge            { background: var(--c6l); color: var(--c6); }
+  .t6 .stage-cat-lbl             { color: var(--c6); }
+  .t6 .chip                      { background: var(--c6l); color: #1C2E36; border-color: var(--c6m); }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .pg-header { padding: 32px 24px 28px; }
+    .pg-header h1 { font-size: 23px; }
+    .pipeline-bar { padding: 18px 24px; }
+    .main { padding: 24px 16px 40px; }
+    .stage-card { grid-template-columns: 1fr; }
+    .stage-left { border-right: none; border-bottom: 1px solid #f0f4f9; }
+    .footer { padding: 20px 24px; flex-direction: column; gap: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="pg-header">
+  <div class="pg-header-eyebrow">World Bank · FCV Analytics Team</div>
+  <h1>Analytics Offerings Across the<br>Country Engagement Cycle</h1>
+  <p>Six categories of analytical work mapping the FCV Analytics Team's products to each stage of the World Bank's country programming and engagement process.</p>
+</header>
+
+<!-- PIPELINE OVERVIEW -->
+<div class="pipeline-bar">
+  <div class="pipeline-bar-label">Country Engagement Cycle — at a glance</div>
+  <div class="pipeline">
+
+    <div class="pipe-node">
+      <div class="pipe-bubble" style="background:var(--c1)">Risk Identification</div>
+      <div class="pipe-sub">RRA → SCD</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+
+    <div class="pipe-node">
+      <div class="pipe-bubble" style="background:var(--c3)">Strategy &amp; Financing</div>
+      <div class="pipe-sub">CPF · IDA FCVE / WHR / PSW</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+
+    <div class="pipe-node">
+      <div class="pipe-bubble" style="background:var(--c2)">Responsive Programming</div>
+      <div class="pipe-sub">CPF Outcomes</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+
+    <div class="pipe-node">
+      <div class="pipe-bubble" style="background:var(--c4)">Sensitive Operations</div>
+      <div class="pipe-sub">Projects · PASA · Pipeline · ASA</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+
+    <div class="pipe-node">
+      <div class="pipe-bubble" style="background:var(--c5)">Implementation</div>
+      <div class="pipe-sub">Ongoing support &amp; monitoring</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+
+    <div class="pipe-node">
+      <div class="pipe-bubble" style="background:var(--c6)">Adaptive Review</div>
+      <div class="pipe-sub">Annual Business Plan Review</div>
+    </div>
+    <div class="pipe-arrow-back">↩ renews cycle</div>
+
+  </div>
+</div>
+
+<!-- STAGE CARDS -->
+<main class="main">
+
+  <!-- STAGE 1 -->
+  <div class="stage-card t1">
+    <div class="stage-left">
+      <div class="stage-num-row">
+        <div class="stage-num">1</div>
+        <div class="stage-step-lbl">Stage 1</div>
+      </div>
+      <div class="stage-title">FCV Risk Identification</div>
+      <div class="stage-ce-badge">CE process: RRA → SCD</div>
+      <div class="stage-cat-lbl">Category 1 · FCV Risk Identification</div>
+      <div class="stage-desc">Identifies the main FCV-related risks at the outset of country engagement, informing the Strategic Country Diagnostic and underpinning the design of the Country Partnership Framework.</div>
+    </div>
+    <div class="stage-right">
+      <div class="offerings-lbl">Analytics Offerings</div>
+      <div class="chips">
+        <span class="chip">RRA 2.0</span>
+        <span class="chip">Political Economy Analysis Scenarios</span>
+        <span class="chip">Knowledge Packages (KP's) · K360</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">↓</div>
+
+  <!-- STAGE 2 -->
+  <div class="stage-card t3">
+    <div class="stage-left">
+      <div class="stage-num-row">
+        <div class="stage-num">2</div>
+        <div class="stage-step-lbl">Stage 2</div>
+      </div>
+      <div class="stage-title">Strategy &amp; IDA Financing</div>
+      <div class="stage-ce-badge">CE process: CPF · IDA FCVE / WHR / PSW</div>
+      <div class="stage-cat-lbl">Category 3 · IDA Financing for FCS</div>
+      <div class="stage-desc">Supports FCS countries' access to specialised IDA financing windows — the FCV Envelope, Window for Host Communities &amp; Refugees, and Private Sector Window — informing the CPF financing envelope.</div>
+    </div>
+    <div class="stage-right">
+      <div class="offerings-lbl">Analytics Offerings</div>
+      <div class="chips">
+        <span class="chip">FCV Schema</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">↓</div>
+
+  <!-- STAGE 3 -->
+  <div class="stage-card t2">
+    <div class="stage-left">
+      <div class="stage-num-row">
+        <div class="stage-num">3</div>
+        <div class="stage-step-lbl">Stage 3</div>
+      </div>
+      <div class="stage-title">FCV-Responsive Programming</div>
+      <div class="stage-ce-badge">CE process: CPF Outcomes</div>
+      <div class="stage-cat-lbl">Category 2 · FCV-Responsive Programming</div>
+      <div class="stage-desc">At least some CPF outcomes and projects are explicitly designed to lower FCV risks — going beyond sectoral goals to address root causes of fragility and conflict.</div>
+    </div>
+    <div class="stage-right">
+      <div class="offerings-lbl">Analytics Offerings</div>
+      <div class="chips">
+        <span class="chip">Hoover Model</span>
+        <span class="chip">Risk Scans</span>
+        <span class="chip">Conflict Intelligence</span>
+        <span class="chip">Corporate Security Inputs<span class="chip-note">*</span></span>
+        <span class="chip">LLMs (FCV Sensitive / Responsive)<span class="chip-note">†</span></span>
+        <span class="chip">LLMs &amp; KPs — "Socratic Agent"</span>
+        <span class="chip">Knowledge Packages (KP's) · K360<span class="chip-note">‡</span></span>
+        <span class="chip">Action Labs</span>
+        <span class="chip">Research — Assessing Commitment · Trajectory-Shifting Reforms · Prevention Paper</span>
+        <span class="chip">Gaza Reconstruction</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">↓</div>
+
+  <!-- STAGE 4 -->
+  <div class="stage-card t4">
+    <div class="stage-left">
+      <div class="stage-num-row">
+        <div class="stage-num">4</div>
+        <div class="stage-step-lbl">Stage 4</div>
+      </div>
+      <div class="stage-title">FCV-Sensitive Operations</div>
+      <div class="stage-ce-badge">CE process: Projects · PASA · Pipeline · ASA</div>
+      <div class="stage-cat-lbl">Category 4 · FCV-Sensitive Programming</div>
+      <div class="stage-desc">All operations — projects, PASA, pipeline, and advisory services — are designed and supervised to mitigate FCV risks during implementation and avoid inadvertently increasing them.</div>
+    </div>
+    <div class="stage-right">
+      <div class="offerings-lbl">Analytics Offerings</div>
+      <div class="chips">
+        <span class="chip">Geospatial Planning / Adaptation</span>
+        <span class="chip">DPF / RRA Geospatial</span>
+        <span class="chip">LLMs (FCV Sensitive / Responsive)<span class="chip-note">†</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">↓</div>
+
+  <!-- STAGE 5 -->
+  <div class="stage-card t5">
+    <div class="stage-left">
+      <div class="stage-num-row">
+        <div class="stage-num">5</div>
+        <div class="stage-step-lbl">Stage 5</div>
+      </div>
+      <div class="stage-title">Implementation Support</div>
+      <div class="stage-ce-badge">CE process: Ongoing implementation</div>
+      <div class="stage-cat-lbl">Category 5 · Implementation &amp; Adaptive Tactical Management</div>
+      <div class="stage-desc">Improved FCV-risk monitoring, remote monitoring tools, and security management protocols for teams delivering operations in fragile and conflict-affected settings.</div>
+    </div>
+    <div class="stage-right">
+      <div class="offerings-lbl">Analytics Offerings</div>
+      <div class="chips">
+        <span class="chip">Geo Data Hubs</span>
+        <span class="chip">Risk Monitor</span>
+        <span class="chip">Integrated Planning — National / Intl. Actors</span>
+        <span class="chip">Corporate Security Inputs<span class="chip-note">*</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">↓</div>
+
+  <!-- STAGE 6 -->
+  <div class="stage-card t6">
+    <div class="stage-left">
+      <div class="stage-num-row">
+        <div class="stage-num">6</div>
+        <div class="stage-step-lbl">Stage 6</div>
+      </div>
+      <div class="stage-title">Adaptive Review</div>
+      <div class="stage-ce-badge">CE process: Annual Business Plan Review</div>
+      <div class="stage-cat-lbl">Category 6 · RRA Updates</div>
+      <div class="stage-desc">Periodic RRA updates feed directly into the Annual Business Plan Review, integrating evolving FCV risk conditions into portfolio adjustments and adaptive management decisions — then renewing the cycle.</div>
+    </div>
+    <div class="stage-right">
+      <div class="offerings-lbl">Analytics Offerings</div>
+      <div class="no-offerings">RRA monitoring outputs feed back into refreshed risk analyses, closing the engagement cycle and re-entering at Stage 1. Specific products TBD.</div>
+    </div>
+  </div>
+
+  <div class="feedback">
+    <div class="feedback-line"></div>
+    <span>&#8617;&nbsp; Adaptive review renews the cycle — back to Stage 1, Risk Identification</span>
+    <div class="feedback-line"></div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-note">
+    <strong>* Corporate Security Inputs</strong> spans both Stage 3 (informing FCV-responsive outcome design) and Stage 5 (ongoing implementation security protocols).
+  </div>
+  <div class="footer-note">
+    <strong>† LLMs (FCV Sensitive / Responsive)</strong> serves both Stage 3 (responsive programming for outcomes) and Stage 4 (making all operations FCV-sensitive).
+  </div>
+  <div class="footer-note">
+    <strong>‡ Knowledge Packages / K360</strong> inform risk identification at Stage 1 as well as FCV-responsive outcome design at Stage 3.
+  </div>
+</footer>
+
+</body>
+</html>
